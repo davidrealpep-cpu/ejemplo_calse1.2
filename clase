@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Interactiva</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px;
+            color: #243247;
+        }
+
+        .contenedor {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        h1 {
+            color: #1769aa;
+            text-align: center;
+        }
+
+        .pregunta {
+            margin: 25px 0;
+            padding: 15px;
+            background: #f5f8fc;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #104b7c;
+        }
+
+        #resultado {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Aula Interactiva</h1>
+
+    <p>
+        Bienvenidos. En este espacio aprenderemos
+        sobre las Tecnologías de la Información
+        y la Comunicación (TIC) en la educación.
+    </p>
+
+    <h2>Actividad de aprendizaje</h2>
+
+    <div class="pregunta">
+        <p>1. ¿Qué permiten las TIC en la educación?</p>
+
+        <input type="radio" name="p1" value="1">
+        Facilitar el aprendizaje mediante recursos digitales.
+        <br>
+
+        <input type="radio" name="p1" value="0">
+        Eliminar la participación del estudiante.
+    </div>
+
+    <div class="pregunta">
+        <p>2. ¿Cuál es el papel del docente?</p>
+
+        <input type="radio" name="p2" value="1">
+        Orientar y acompañar el aprendizaje.
+        <br>
+
+        <input type="radio" name="p2" value="0">
+        Evitar el uso de herramientas digitales.
+    </div>
+
+    <div class="pregunta">
+        <p>3. ¿Qué promueve el aprendizaje interactivo?</p>
+
+        <input type="radio" name="p3" value="1">
+        La participación activa del estudiante.
+        <br>
+
+        <input type="radio" name="p3" value="0">
+        La enseñanza sin interacción.
+    </div>
+
+    <button onclick="calificar()">
+        Evaluar respuestas
+    </button>
+
+    <p id="resultado"></p>
+
+</div>
+
+<script>
+    function calificar() {
+
+        let puntaje = 0;
+
+        for (let i = 1; i <= 3; i++) {
+
+            let respuesta = document.querySelector(
+                'input[name="p' + i + '"]:checked'
+            );
+
+            if (respuesta === null) {
+                document.getElementById("resultado").innerHTML =
+                    "Debes responder todas las preguntas.";
+                return;
+            }
+
+            puntaje += Number(respuesta.value);
+        }
+
+        document.getElementById("resultado").innerHTML =
+            "Tu resultado es: " + puntaje + " de 3 puntos.";
+    }
+</script>
+
+</body>
+</html>
